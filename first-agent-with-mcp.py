@@ -50,38 +50,15 @@ load_dotenv()
 # not how the LLM reasons about them.
 
 from langchain.chat_models import init_chat_model
-from langchain_openai import ChatOpenAI
 
-# Change this line:
-# model = init_chat_model("openai:gpt-4o-mini")
-
-# To this:
 #model = init_chat_model("openai:gpt-4o-mini").bind(parallel_tool_calls=False)
-model = ChatOpenAI(model="gpt-5.5", parallel_tool_calls=False)
+#model = ChatOpenAI(model="gpt-5.5", parallel_tool_calls=False)
+model = init_chat_model("google_genai:gemini-3.6-flash")
 
 
 # ─────────────────────────────────────────────
 # STEP 2: Define Your Tools
 # ─────────────────────────────────────────────
-#
-# ❌ BEFORE (first_agent.py):
-#    Tools were defined right here with @tool decorators.
-#    Hardcoded, tightly coupled to this one agent file.
-#
-#    @tool
-#    def add(a: float, b: float) -> float:
-#        """Add two numbers together."""
-#        return a + b
-#
-#    @tool
-#    def multiply(a: float, b: float) -> float:
-#        """Multiply two numbers together."""
-#        return a * b
-#
-#    ... (every tool manually defined)
-#    tools = [add, multiply, divide, square_root]
-#
-#
 # ✅ AFTER (with MCP):
 #    Tools are DISCOVERED from an MCP server at runtime.
 #    No @tool decorators. No local function definitions.
@@ -111,7 +88,7 @@ async def main():
 
     # Get the absolute path to the MCP server script
     current_dir = os.path.dirname(os.path.abspath(__file__))
-    server_path = os.path.join(current_dir, "mcp_math_server.py")
+    server_path = os.path.join(current_dir, "mcp-math-server.py")
 
     client = MultiServerMCPClient(
         {
