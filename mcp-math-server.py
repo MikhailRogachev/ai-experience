@@ -35,7 +35,7 @@ mcp = FastMCP('Math')
 # but now exposed via MCP instead of @tool
 # ─────────────────────────────────────────────
 
-@mcp.tool
+@mcp.tool()
 def add(a : float, b : float) -> float:
     """Add two numbers together. Use for addition operations."""
     return a + b
